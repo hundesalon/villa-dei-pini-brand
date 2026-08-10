@@ -59,6 +59,17 @@ Abstufungen: `#DDE0CE` · `#3A4A3F` · `#EBD8C8`
 
 **Marcellus** für Auszeichnung, **Newsreader** für Text. Beide sind Google Fonts unter der Open Font License und dürfen kommerziell verwendet werden, auch im Druck.
 
+### Film
+
+Der Ankunftsfilm in den beiden Endfassungen, die auf der Website laufen: das geschlossene Tor im Morgenlicht, der Weg unter den Pinien, die weiße Fassade am Ende. Ohne Ton, stabilisiert, farblich auf die Palette abgestimmt.
+
+| Datei | Maße | Länge | Größe | wofür |
+|---|---|---|---|---|
+| `video/hero-desktop.mp4` | 1920 × 1080 | 21,0 s | 9,4 MB | Querformat, große Bildschirme |
+| `video/hero-mobile.mp4` | 1080 × 1920 | 22,3 s | 8,7 MB | Hochformat, Handy |
+
+Beide enden auf einem ruhigen Standbild der Villa. Die passenden Einzelbilder liegen als `photos/hero-final.jpg` und `photos/hero-final-portrait.jpg` in voller Auflösung bei.
+
 ### Fotografie
 
 Alle Aufnahmen sind eigene Bilder vom Grundstück. Der Markenleitfaden verbietet Stockfotos ausdrücklich.
