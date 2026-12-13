@@ -1,0 +1,52 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "notes": {
+      "files": {},
+      "name": "notes",
+      "order": []
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-09-20T09:41:25.798Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": [
+      "project/brand/auftrag-gutssiegel.md",
+      "project/brand/brand-guide.md",
+      "project/brand/canva-uebertragung.md"
+    ]
+  },
+  "groups": [
+    "notes"
+  ],
+  "layout": "files",
+  "libraries": [
+    {
+      "file": "components/lib/react.production.min.js",
+      "global": "React",
+      "name": "react",
+      "version": "18.3.1"
+    },
+    {
+      "file": "components/lib/react-dom.production.min.js",
+      "global": "ReactDOM",
+      "name": "react-dom",
+      "version": "18.3.1"
+    }
+  ],
+  "namespace": "VillaDeiPiniCi_f029f4",
+  "sections": {},
+  "source": {
+    "app": "claude-design",
+    "exportedAt": "2026-09-20T09:41:25.798Z",
+    "map": "project/migration-map.json",
+    "projectId": "f029f4f7-ac4e-4581-9206-a2d3ea66722e",
+    "url": "https://claude.ai/design/p/f029f4f7-ac4e-4581-9206-a2d3ea66722e",
+    "v": 1
+  },
+  "title": "villa-dei-pini-ci"
+}

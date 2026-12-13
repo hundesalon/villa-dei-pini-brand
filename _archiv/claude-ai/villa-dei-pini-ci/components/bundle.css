@@ -1,0 +1,50 @@
+/* ── brand/tokens.css ── */
+/* ============================================================
+   Villa dei Pini — Design-Tokens
+   ============================================================
+   QUELLE: ausgelesen aus der Live-Website https://www.villadeipini.de/
+   Stand 2026-08-09. Alle Hex-Werte sind FAKT, nicht abgeleitet —
+   sie stammen unverändert aus dem ausgelieferten Stylesheet.
+
+   Was hier NICHT steht: CMYK- oder Pantone-Werte. Die hängen vom
+   Druckverfahren und vom Papier ab und lassen sich nicht seriös
+   aus Hex errechnen. Siehe brand-guide.md, Abschnitt "Druck".
+   ============================================================ */
+
+@font-face {
+  font-family: 'Marcellus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/Marcellus-normal-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/Newsreader-italic-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/Newsreader-normal-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/Newsreader-normal-600.woff2') format('woff2');
+}
+
+:root {      /* Navigations-Hover über dem Film   */
+
+  /* --- Typografie --- */
+  --vp-font-display: 'Marcellus', Georgia, 'Times New Roman', serif;
+  --vp-font-body: 'Newsreader', Georgia, serif;          /* fast eckig; die Marke ist nicht rund */
+  --vp-measure: 62ch;        /* Standard-Zeilenbreite               */
+  --vp-measure-wide: 75ch;   /* frei stehende Absätze               */
+}

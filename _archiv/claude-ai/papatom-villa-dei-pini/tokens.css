@@ -1,0 +1,46 @@
+/* papatom-villa-dei-pini — generated from tokens.json */
+:root, [data-theme="default"] {
+  --vp-calce: #f6f1e7;
+  --vp-pietra: #fdfbf5;
+  --vp-pino: #26332b;
+  --vp-oliva: #6c7a4d;
+  --vp-terracotta: #be6a3f;
+  --vp-fico: #d2798b;
+  --vp-oliva-pale: #dde0ce;
+  --vp-terracotta-pale: #ebd8c8;
+  --vp-pino-soft: #3a4a3f;
+}
+:root {
+  --vp-track-label: 0.18em;
+  --vp-radius: 2px;
+  --font-vp-font-display: 'Marcellus', Georgia, 'Times New Roman', serif;
+  --font-vp-font-body: 'Newsreader', Georgia, serif;
+}
+@font-face {
+  font-family: "Marcellus";
+  src: url("brand/fonts/Marcellus-normal-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("brand/fonts/Newsreader-italic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("brand/fonts/Newsreader-normal-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("brand/fonts/Newsreader-normal-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}

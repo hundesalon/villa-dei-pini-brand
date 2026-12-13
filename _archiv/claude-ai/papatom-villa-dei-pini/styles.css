@@ -1,0 +1,14 @@
+/* Villa dei Pini — globales Stylesheet des Design Systems.
+   Tokens, Fonts und Farbrollen liegen in brand/tokens.css. */
+@import url('brand/tokens.css');
+
+body {
+  background: var(--vdp-kalk);
+  color: var(--vdp-pinie);
+  font-family: var(--vdp-font-text);
+}
+
+h1, h2, h3, h4 { font-family: var(--vdp-font-antiqua); font-weight: 400; line-height: 1.15; }
+
+a { color: var(--vdp-pinie); text-decoration: underline; text-decoration-color: var(--vdp-gold); text-underline-offset: 3px; }
+a:hover { color: var(--vdp-gold); }

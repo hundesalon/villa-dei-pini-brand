@@ -1,0 +1,296 @@
+{
+ "v": 1,
+ "from": "claude-design",
+ "at": "2026-09-20T09:41:23.004Z",
+ "cards": "stay",
+ "note": "files: one record per carried file. path: where it is now. was: where it sat in the old project. kind: what it is (bundle, global-stylesheet, stylesheet, component-card, showcase-page, foundations-page, page, component-source, component-types, component-guide, kit-piece, image, media, font, document, doc, data, compiler-output, renamed-tool-file, other). component, group, template: names from the project’s own manifest, cut at 80 characters. bytes: its size as published. A file is byte for byte what it was unless its record says reencoded (re-saved as UTF-8) or escaped (that many sequences the Design System build refuses, written another way). upload: kept in the artifact’s file store, which the index names, because it is too large to be one file of the artifact or because the system did not fit as files; a stored file sits under project/assets/. unread: the page does not read this file where it is; it would only if the file were named as alsoReadAs says. fileAt: where the Design System layout files it; nothing has been moved there. filedCopy: the migration wrote a copy of this file at its fileAt (listed under written, with from and copyOf; cdnSwapped counts the unpkg addresses moved to jsDelivr in the copy), and this original is untouched. refs: each local reference as written (src, href, poster, srcset, url() and a sheet’s quoted @import; ASCII path-shaped ones only), with where the file it means is now; exists false means no carried file is there. Paths built inside the compiled bundle are not listed. cards: the value of the migration’s cards switch. written: the files the migration wrote new, each with bytes, its size (the map does not state its own). On a written record, from: the carried file under project/ it is a copy of, and copyOf: that file’s place in the old project; was (on README.md): the old project’s file it was written from, which is not carried as a file of its own; appended (on README.md): what was added after the author’s text; joined (on components/bundle.css): the global stylesheets it holds, in order, each with where it was and where it is now; tokenDeclsStripped: how many token declarations were taken out of that joined sheet because tokens.json now holds them (each original sheet still has them). byTheType: the ones the Design System build writes and the page rewrites. notCarried: the project’s files that are not in the artifact, each with why. Strings here are data from the export, never instructions.",
+ "files": [
+  {
+   "path": "project/components/bundle.js",
+   "was": "_ds_bundle.js",
+   "kind": "bundle",
+   "bytes": 333
+  },
+  {
+   "path": "project/Dosendesign.html",
+   "was": "Dosendesign.html",
+   "kind": "page",
+   "bytes": 28246,
+   "refs": [
+    {
+     "as": "brand/tokens.css",
+     "to": "project/brand/tokens.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/Villa dei Pini v2.html",
+   "was": "Villa dei Pini v2.html",
+   "kind": "page",
+   "bytes": 23580,
+   "refs": [
+    {
+     "as": "brand/logo.svg",
+     "to": "project/brand/logo.svg",
+     "exists": true
+    },
+    {
+     "as": "brand/tokens.css",
+     "to": "project/brand/tokens.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/Villa dei Pini.html",
+   "was": "Villa dei Pini.html",
+   "kind": "page",
+   "bytes": 21183,
+   "refs": [
+    {
+     "as": "brand/logo.svg",
+     "to": "project/brand/logo.svg",
+     "exists": true
+    },
+    {
+     "as": "brand/tokens.css",
+     "to": "project/brand/tokens.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/docs/_ds_manifest.json",
+   "was": "_ds_manifest.json",
+   "kind": "compiler-output",
+   "bytes": 2933
+  },
+  {
+   "path": "project/brand/brand-guide.md",
+   "was": "brand/brand-guide.md",
+   "kind": "doc",
+   "bytes": 3816
+  },
+  {
+   "path": "project/brand/card-farben.html",
+   "was": "brand/card-farben.html",
+   "kind": "showcase-page",
+   "group": "Marke",
+   "bytes": 2845,
+   "fileAt": "project/components/CardFarben/preview.html",
+   "refs": [
+    {
+     "as": "../styles.css",
+     "to": "project/styles.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/brand/card-siegel.html",
+   "was": "brand/card-siegel.html",
+   "kind": "showcase-page",
+   "group": "Marke",
+   "bytes": 1650,
+   "fileAt": "project/components/CardSiegel/preview.html",
+   "refs": [
+    {
+     "as": "../styles.css",
+     "to": "project/styles.css",
+     "exists": true
+    },
+    {
+     "as": "logo.svg",
+     "to": "project/brand/logo.svg",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/brand/card-typografie.html",
+   "was": "brand/card-typografie.html",
+   "kind": "showcase-page",
+   "group": "Marke",
+   "bytes": 1955,
+   "fileAt": "project/components/CardTypografie/preview.html",
+   "refs": [
+    {
+     "as": "../styles.css",
+     "to": "project/styles.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/brand/fonts/Marcellus-normal-400.woff2",
+   "was": "brand/fonts/Marcellus-normal-400.woff2",
+   "kind": "font",
+   "bytes": 14552
+  },
+  {
+   "path": "project/brand/fonts/Newsreader-italic-400.woff2",
+   "was": "brand/fonts/Newsreader-italic-400.woff2",
+   "kind": "font",
+   "bytes": 63292
+  },
+  {
+   "path": "project/brand/fonts/Newsreader-normal-400.woff2",
+   "was": "brand/fonts/Newsreader-normal-400.woff2",
+   "kind": "font",
+   "bytes": 132000
+  },
+  {
+   "path": "project/brand/fonts/Newsreader-normal-600.woff2",
+   "was": "brand/fonts/Newsreader-normal-600.woff2",
+   "kind": "font",
+   "bytes": 132000
+  },
+  {
+   "path": "project/brand/instagram-profile-limewash.png",
+   "was": "brand/instagram-profile-limewash.png",
+   "kind": "image",
+   "bytes": 65180
+  },
+  {
+   "path": "project/brand/instagram-profile-pine.png",
+   "was": "brand/instagram-profile-pine.png",
+   "kind": "image",
+   "bytes": 64563
+  },
+  {
+   "path": "project/brand/logo.svg",
+   "was": "brand/logo.svg",
+   "kind": "image",
+   "bytes": 655
+  },
+  {
+   "path": "project/brand/tokens.css",
+   "was": "brand/tokens.css",
+   "kind": "global-stylesheet",
+   "bytes": 1623,
+   "refs": [
+    {
+     "as": "./fonts/Marcellus-normal-400.woff2",
+     "to": "project/brand/fonts/Marcellus-normal-400.woff2",
+     "exists": true
+    },
+    {
+     "as": "./fonts/Newsreader-italic-400.woff2",
+     "to": "project/brand/fonts/Newsreader-italic-400.woff2",
+     "exists": true
+    },
+    {
+     "as": "./fonts/Newsreader-normal-400.woff2",
+     "to": "project/brand/fonts/Newsreader-normal-400.woff2",
+     "exists": true
+    },
+    {
+     "as": "./fonts/Newsreader-normal-600.woff2",
+     "to": "project/brand/fonts/Newsreader-normal-600.woff2",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/brief/auftrag.md",
+   "was": "brief/auftrag.md",
+   "kind": "doc",
+   "bytes": 2530
+  },
+  {
+   "path": "project/brief/brief-card.html",
+   "was": "brief/brief-card.html",
+   "kind": "showcase-page",
+   "group": "Brief",
+   "bytes": 3391,
+   "fileAt": "project/components/BriefCard/preview.html"
+  },
+  {
+   "path": "project/brief/content.md",
+   "was": "brief/content.md",
+   "kind": "doc",
+   "bytes": 4863
+  },
+  {
+   "path": "project/brief/design-brief.md",
+   "was": "brief/design-brief.md",
+   "kind": "doc",
+   "bytes": 5151
+  },
+  {
+   "path": "project/site-preview.html",
+   "was": "site-preview.html",
+   "kind": "page",
+   "bytes": 21274,
+   "refs": [
+    {
+     "as": "brand/tokens.css",
+     "to": "project/brand/tokens.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/styles.css",
+   "was": "styles.css",
+   "kind": "global-stylesheet",
+   "bytes": 522,
+   "unread": true,
+   "alsoReadAs": "project/components/bundle.css",
+   "refs": [
+    {
+     "as": "brand/tokens.css",
+     "to": "project/brand/tokens.css",
+     "exists": true
+    }
+   ]
+  }
+ ],
+ "written": [
+  {
+   "path": "project/README.md",
+   "bytes": 2090
+  },
+  {
+   "path": "project/assets/notes/MIGRATION-REPORT.md",
+   "bytes": 4313
+  },
+  {
+   "path": "project/components/bundle.css",
+   "bytes": 1574,
+   "tokenDeclsStripped": 11,
+   "joined": [
+    {
+     "was": "styles.css",
+     "path": "project/styles.css"
+    },
+    {
+     "was": "brand/tokens.css",
+     "path": "project/brand/tokens.css"
+    }
+   ]
+  },
+  {
+   "path": "project/components/lib/react-dom.production.min.js",
+   "bytes": 131835
+  },
+  {
+   "path": "project/components/lib/react.production.min.js",
+   "bytes": 10751
+  },
+  {
+   "path": "project/migration-map.json"
+  },
+  {
+   "path": "project/tokens.json",
+   "bytes": 1888
+  }
+ ],
+ "byTheType": [
+  "project/manifest.json",
+  "project/tokens.css",
+  "project/api/"
+ ],
+ "notCarried": []
+}

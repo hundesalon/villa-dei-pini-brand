@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="design_doc_mode" content="canvas">
+<title>Villa dei Pini — Dosendesign</title>
+<link rel="stylesheet" href="brand/tokens.css">
+<style>
+:root{
+  --vdp-kalk:#F4F1EA; --vdp-pinie:#2B3D31; --vdp-gold:#B4923E; --vdp-stein:#6E6A5F; --vdp-schatten:#E2DDD0;
+  --antiqua:'Marcellus',Palatino,Georgia,serif;
+  --text:'Newsreader',Garamond,Georgia,serif;
+  --sans:'Work Sans','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --mm:4px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#8d8a80;font-family:var(--text)}
+a{color:var(--vdp-gold)}a:hover{color:var(--vdp-pinie)}
+.frame{position:absolute}
+/* ---------- Notiz-/Legendenblöcke ---------- */
+.note{background:var(--vdp-kalk);color:var(--vdp-pinie);padding:34px 38px}
+.note h1{font-family:var(--antiqua);font-size:34px;font-weight:400;letter-spacing:.02em;line-height:1.15}
+.note h2{font-family:var(--antiqua);font-size:19px;font-weight:400;letter-spacing:.03em;margin-bottom:10px}
+.note p{font-size:15px;line-height:1.62;color:var(--vdp-pinie);text-wrap:pretty}
+.note p+p{margin-top:9px}
+.note .lab{font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--vdp-gold)}
+.note hr{border:0;border-top:1px solid var(--vdp-schatten);margin:20px 0}
+.note dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:14px;line-height:1.5}
+.note dt{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--vdp-stein);padding-top:3px}
+.note .stack{display:flex;flex-direction:column;gap:22px}
+.cap{font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--vdp-kalk);margin-bottom:11px;display:flex;gap:14px;align-items:baseline}
+.cap b{font-weight:400;color:#cfcabc;letter-spacing:.1em}
+/* ---------- Dieline ---------- */
+.wrap{display:flex;box-shadow:0 2px 34px rgba(0,0,0,.28)}
+.p{position:relative;overflow:hidden;padding:calc(6*var(--mm)) calc(5*var(--mm));display:flex;flex-direction:column}
+.p+.p{border-left:1px dashed rgba(180,146,62,.55)}
+.hell{background:var(--vdp-kalk);color:var(--vdp-pinie)}
+.dunkel{background:var(--vdp-pinie);color:var(--vdp-kalk)}
+/* Typo auf den Panels — Größen in mm */
+.sg{width:calc(15*var(--mm));color:currentColor;flex:none}
+.sg svg{width:100%;height:auto;display:block}
+.wm{font-family:var(--antiqua);font-size:calc(4*var(--mm));letter-spacing:.14em;line-height:1.1;text-transform:uppercase}
+.ort{font-family:var(--antiqua);font-size:calc(2.1*var(--mm));letter-spacing:.26em;line-height:1.1;text-transform:uppercase;opacity:.72}
+.jahr{font-family:var(--antiqua);font-size:calc(25*var(--mm));line-height:.82;letter-spacing:.005em;font-variant-numeric:lining-nums}
+.lab{font-family:var(--sans);font-size:calc(2.1*var(--mm));letter-spacing:.24em;text-transform:uppercase;color:var(--vdp-gold)}
+.kat{font-family:var(--antiqua);font-size:calc(2.9*var(--mm));letter-spacing:.15em;text-transform:uppercase;line-height:1.35}
+.ml{font-family:var(--antiqua);font-size:calc(3.4*var(--mm));letter-spacing:.1em}
+.num{font-family:var(--sans);font-size:calc(2.2*var(--mm));letter-spacing:.16em;text-transform:uppercase}
+.hl{border:0;border-top:1px solid currentColor;opacity:.45;width:100%}
+.hlg{border:0;border-top:1px solid var(--vdp-gold);width:100%}
+.reihe{font-family:var(--antiqua);font-size:calc(3.6*var(--mm));line-height:1.62;letter-spacing:.02em}
+.reihe span{color:var(--vdp-gold)}
+.fliess{font-family:var(--text);font-size:calc(2.9*var(--mm));line-height:1.5;text-wrap:pretty}
+.pflicht{font-family:var(--sans);font-size:calc(2.25*var(--mm));line-height:1.5;letter-spacing:.005em}
+.pflicht b{font-weight:500}
+.nw{font-family:var(--sans);font-size:calc(2.1*var(--mm));line-height:1.45;width:100%;border-collapse:collapse}
+.nw td{padding:calc(.5*var(--mm)) 0;border-bottom:1px solid rgba(110,106,95,.3)}
+.nw td:last-child{text-align:right}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+.zen{align-items:center;text-align:center}
+.rac{font-family:var(--antiqua);font-size:calc(2.7*var(--mm));letter-spacing:.1em;color:var(--vdp-gold);white-space:nowrap}
+.untertitel{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--vdp-kalk);margin-top:12px}
+</style></head>
+<body>
+
+<!-- ============ Titel ============ -->
+<div class="frame" style="left:0;top:0;width:820px">
+<div class="note">
+<span class="lab">Produktdesign · Entwurf 01</span>
+<h1 style="margin:14px 0 16px">Olivenöl-Dose — 500 ml, 1000 ml, 5 l</h1>
+<p style="font-size:16.5px">Vier bedruckte Seiten, kein Etikett. Die Abwicklungen unten sind maßstäblich (1&nbsp;mm = 4&nbsp;px) und folgen dem Markensystem: Kalkweiß trägt, Pinien-Grün schreibt, Öl-Gold bleibt eine Linie. Die Jahreszahl ist das größte Element — nicht die Wortmarke, nicht der Claim.</p>
+<hr>
+<h2>Das Panel-System</h2>
+<dl>
+<dt>Seite 1</dt><dd>Schauseite — Siegel, Wortmarke, <b>Erntejahr groß</b>, Kategorie, Füllmenge.</dd>
+<dt>Seite 2</dt><dd>Die Zahlenreihe als Belegzeile. Kein Bild, kein Schmuck.</dd>
+<dt>Seite 3</dt><dd>Rückseite — ein kurzer Absatz, darunter alle Pflichtangaben und Nährwerte.</dd>
+<dt>Seite 4</dt><dd>Ruheseite — Siegel groß, Handnummer, Herkunft. Prägefähig.</dd>
+</dl>
+<hr>
+<h2>Größen unterscheiden sich durch Umkehrung</h2>
+<p>500&nbsp;ml läuft hell (Kalk), 1000&nbsp;ml dunkel (Pinie), der 5-l-Kanister hell und nüchtern. Damit bleibt jede Größe im Regal und im Keller auf einen Blick erkennbar — mit rein markenkonformen Mitteln, ohne eine fünfte Farbe. Umkehrbar, falls ihr die helle Dose als Standard für beide wollt.</p>
+</div>
+</div>
+
+<!-- ============ Legende rechts ============ -->
+<div class="frame" style="left:870px;top:0;width:560px">
+<div class="note stack">
+<div>
+<span class="lab">Maße</span>
+<h2 style="margin-top:12px">Vorläufig — bis zur Stanzkontur</h2>
+<dl style="margin-top:14px">
+<dt>500 ml</dt><dd>65 × 65 × 175 mm · Abwicklung 260 × 175 mm</dd>
+<dt>1000 ml</dt><dd>87 × 87 × 175 mm · Abwicklung 348 × 175 mm</dd>
+<dt>5 l</dt><dd>155 × 105 × 350 mm · Abwicklung 520 × 350 mm</dd>
+</dl>
+<p style="margin-top:14px;color:var(--vdp-stein);font-size:14px">Das sind Standardmaße italienischer Blechdosen. Verbindlich wird die Stanzkontur (Dieline), die deine Druckerei liefert — inklusive Falzzonen, Naht und Bördelrand. Erst darauf entsteht die Reinzeichnung.</p>
+</div>
+<hr style="margin:0">
+<div>
+<span class="lab">Produktion</span>
+<h2 style="margin-top:12px">Was der Druck braucht</h2>
+<p style="margin-top:10px">Blechdruck arbeitet mit Sonderfarben. Zwei Farben reichen für diesen Entwurf: Pinien-Grün und Öl-Gold, auf hell lackiertem Blech. Kalkweiß entsteht dabei als Lackfläche, nicht als gedruckte Farbe — das hält die Kosten unten und trifft die Anmutung besser als CMYK.</p>
+<p>Das Siegel ist bewusst einfarbig und linienstark genug für <b>Blindprägung</b> — falls ihr später eine geprägte Variante wollt, ohne neu zu zeichnen.</p>
+</div>
+<hr style="margin:0">
+<div>
+<span class="lab">Offen</span>
+<h2 style="margin-top:12px">Drei Entscheidungen</h2>
+<p style="margin-top:10px">1 — Auflage pro Größe. Auf der Website steht bewusst „… Flaschen“ — die Zahl steht erst nach der Pressung fest. Die Dose braucht sie aber vor dem Druck.<br>
+2 — Abfüller-Adresse und Los-Nummer für die Pflichtangaben.<br>
+3 — Wird „raccolto con noi“ aufgedruckt oder von Hand ergänzt?</p>
+</div>
+</div>
+</div>
+
+<!-- ============ 500 ml ============ -->
+<div class="frame" style="left:0;top:820px">
+<div class="cap">500 ml — hell <b>Abwicklung 260 × 175 mm · 1 mm = 4 px</b></div>
+<div class="wrap" style="--mm:4px">
+
+  <!-- Seite 1 — Schauseite -->
+  <div class="p hell zen" style="width:calc(65*var(--mm));height:calc(175*var(--mm))">
+    <div class="sg"><svg viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M34 88 L38 40"></path><path d="M14 36 Q40 8 62 30"></path><path d="M38 40 L26 32"></path><path d="M38 40 L50 31"></path><path d="M84 88 L81 32"></path><path d="M58 30 Q82 2 106 26"></path><path d="M81 32 L68 27"></path><path d="M81 32 L94 25"></path><path d="M50 88 L59 66 L68 88"></path><path d="M59 66 L59 62"></path><circle cx="59" cy="59.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M6 88 H114"></path></svg></div>
+    <div class="wm" style="margin-top:calc(5*var(--mm))">Villa<br>dei Pini</div>
+    <div class="ort" style="margin-top:calc(2.4*var(--mm))">Ceglie Messapica</div>
+    <div class="mid" style="align-items:center;gap:calc(3*var(--mm))">
+      <hr class="hlg" style="width:calc(26*var(--mm))">
+      <div class="lab">Raccolto</div>
+      <div class="jahr">2026</div>
+      <hr class="hlg" style="width:calc(26*var(--mm))">
+    </div>
+    <div class="kat">Olio extra<br>vergine di oliva</div>
+    <div class="num" style="margin-top:calc(4*var(--mm));color:var(--vdp-stein)">Dose 034 von 180</div>
+    <hr class="hl" style="margin:calc(4*var(--mm)) 0 calc(3.4*var(--mm))">
+    <div class="ml">500 ml</div>
+  </div>
+
+  <!-- Seite 2 — Zahlenreihe -->
+  <div class="p hell" style="width:calc(65*var(--mm));height:calc(175*var(--mm))">
+    <hr class="hlg" style="width:calc(14*var(--mm))">
+    <div class="lab" style="margin-top:calc(3*var(--mm))">Ein Jahrgang</div>
+    <div class="mid">
+      <div class="reihe">100 Bäume.<br>2 Pinien.<br>1 Haus.<br>Max. 6 Gäste.<br><span>Ein Jahrgang,<br>handnummeriert.</span></div>
+    </div>
+    <div class="fliess" style="color:var(--vdp-stein);font-style:italic">Von Hand gelesen im Oktober. Noch am selben Tag gepresst, im Frantoio der Umgebung.</div>
+  </div>
+
+  <!-- Seite 3 — Rückseite -->
+  <div class="p hell" style="width:calc(65*var(--mm));height:calc(175*var(--mm))">
+    <div class="fliess">Hundert Bäume geben, was ein Jahr erlaubt. Manche Jahre sind großzügig, manche karg, manche still. Wir füllen ab, was da ist — und zählen jede Dose.</div>
+    <hr class="hl" style="margin:calc(4*var(--mm)) 0">
+    <div class="pflicht">
+      <b>Natives Olivenöl extra</b><br>
+      Erste Güteklasse — direkt aus Oliven ausschließlich mit mechanischen Verfahren gewonnen.
+    </div>
+    <div class="pflicht" style="margin-top:calc(3*var(--mm))">
+      Ursprung: Italien · Apulien<br>
+      Kühl und dunkel lagern, vor Licht und Wärme schützen.
+    </div>
+    <table class="nw" style="margin-top:calc(3.4*var(--mm))">
+      <tr><td colspan="2" style="letter-spacing:.16em;text-transform:uppercase;color:var(--vdp-stein)">Pro 100 ml</td></tr>
+      <tr><td>Energie</td><td>3404 kJ / 828 kcal</td></tr>
+      <tr><td>Fett</td><td>92 g</td></tr>
+      <tr><td>&nbsp;&nbsp;davon gesättigt</td><td>13 g</td></tr>
+      <tr><td>Kohlenhydrate</td><td>0 g</td></tr>
+      <tr><td>Eiweiß</td><td>0 g</td></tr>
+      <tr><td>Salz</td><td>0 g</td></tr>
+    </table>
+    <div class="mid"></div>
+    <div class="pflicht" style="color:var(--vdp-stein)">
+      Abgefüllt von Villa dei Pini,<br>C.da — , 72013 Ceglie Messapica (BR), Italia<br>
+      Los L 2026-01 · Mindestens haltbar bis 03/2028<br>
+      500 ml ℮
+    </div>
+  </div>
+
+  <!-- Seite 4 — Ruheseite -->
+  <div class="p hell zen" style="width:calc(65*var(--mm));height:calc(175*var(--mm));justify-content:center;gap:calc(5*var(--mm))">
+    <div class="sg" style="width:calc(30*var(--mm))"><svg viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M34 88 L38 40"></path><path d="M14 36 Q40 8 62 30"></path><path d="M38 40 L26 32"></path><path d="M38 40 L50 31"></path><path d="M84 88 L81 32"></path><path d="M58 30 Q82 2 106 26"></path><path d="M81 32 L68 27"></path><path d="M81 32 L94 25"></path><path d="M50 88 L59 66 L68 88"></path><path d="M59 66 L59 62"></path><circle cx="59" cy="59.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M6 88 H114"></path></svg></div>
+    <div class="lab" style="letter-spacing:.3em">l'ombra lunga</div>
+    <hr class="hlg" style="width:calc(16*var(--mm))">
+    <div class="num" style="color:var(--vdp-stein)">Villa dei Pini<br>Ceglie Messapica</div>
+  </div>
+
+</div>
+</div>
+
+<!-- ============ 1000 ml ============ -->
+<div class="frame" style="left:0;top:1620px">
+<div class="cap">1000 ml — dunkel <b>Abwicklung 348 × 175 mm · 1 mm = 4 px</b></div>
+<div class="wrap" style="--mm:4px">
+
+  <div class="p dunkel zen" style="width:calc(87*var(--mm));height:calc(175*var(--mm))">
+    <div class="sg"><svg viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M34 88 L38 40"></path><path d="M14 36 Q40 8 62 30"></path><path d="M38 40 L26 32"></path><path d="M38 40 L50 31"></path><path d="M84 88 L81 32"></path><path d="M58 30 Q82 2 106 26"></path><path d="M81 32 L68 27"></path><path d="M81 32 L94 25"></path><path d="M50 88 L59 66 L68 88"></path><path d="M59 66 L59 62"></path><circle cx="59" cy="59.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M6 88 H114"></path></svg></div>
+    <div class="wm" style="margin-top:calc(5*var(--mm))">Villa dei Pini</div>
+    <div class="ort" style="margin-top:calc(2.4*var(--mm))">Ceglie Messapica</div>
+    <div class="mid" style="align-items:center;gap:calc(3.4*var(--mm))">
+      <hr class="hlg" style="width:calc(34*var(--mm))">
+      <div class="lab">Raccolto</div>
+      <div class="jahr" style="font-size:calc(31*var(--mm))">2026</div>
+      <hr class="hlg" style="width:calc(34*var(--mm))">
+    </div>
+    <div class="kat">Olio extra vergine di oliva</div>
+    <div class="num" style="margin-top:calc(4*var(--mm));opacity:.72">Dose 012 von 90</div>
+    <hr class="hl" style="margin:calc(4*var(--mm)) 0 calc(3.4*var(--mm))">
+    <div class="ml">1000 ml</div>
+  </div>
+
+  <div class="p dunkel" style="width:calc(87*var(--mm));height:calc(175*var(--mm))">
+    <hr class="hlg" style="width:calc(14*var(--mm))">
+    <div class="lab" style="margin-top:calc(3*var(--mm))">Ein Jahrgang</div>
+    <div class="mid">
+      <div class="reihe" style="font-size:calc(4.4*var(--mm))">100 Bäume.<br>2 Pinien.<br>1 Haus.<br>Max. 6 Gäste.<br><span>Ein Jahrgang,<br>handnummeriert.</span></div>
+    </div>
+    <div class="fliess" style="opacity:.66;font-style:italic">Von Hand gelesen im Oktober. Noch am selben Tag gepresst, im Frantoio der Umgebung.</div>
+  </div>
+
+  <div class="p dunkel" style="width:calc(87*var(--mm));height:calc(175*var(--mm))">
+    <div class="fliess">Hundert Bäume geben, was ein Jahr erlaubt. Manche Jahre sind großzügig, manche karg, manche still. Wir füllen ab, was da ist — und zählen jede Dose.</div>
+    <hr class="hl" style="margin:calc(4*var(--mm)) 0">
+    <div class="pflicht">
+      <b>Natives Olivenöl extra</b><br>
+      Erste Güteklasse — direkt aus Oliven ausschließlich mit mechanischen Verfahren gewonnen.
+    </div>
+    <div class="pflicht" style="margin-top:calc(3*var(--mm))">
+      Ursprung: Italien · Apulien<br>
+      Kühl und dunkel lagern, vor Licht und Wärme schützen.
+    </div>
+    <table class="nw" style="margin-top:calc(3.4*var(--mm))">
+      <tr><td colspan="2" style="letter-spacing:.16em;text-transform:uppercase;opacity:.6">Pro 100 ml</td></tr>
+      <tr><td>Energie</td><td>3404 kJ / 828 kcal</td></tr>
+      <tr><td>Fett</td><td>92 g</td></tr>
+      <tr><td>&nbsp;&nbsp;davon gesättigt</td><td>13 g</td></tr>
+      <tr><td>Kohlenhydrate</td><td>0 g</td></tr>
+      <tr><td>Eiweiß</td><td>0 g</td></tr>
+      <tr><td>Salz</td><td>0 g</td></tr>
+    </table>
+    <div class="mid"></div>
+    <div class="pflicht" style="opacity:.66">
+      Abgefüllt von Villa dei Pini,<br>C.da — , 72013 Ceglie Messapica (BR), Italia<br>
+      Los L 2026-01 · Mindestens haltbar bis 03/2028<br>
+      1000 ml ℮
+    </div>
+  </div>
+
+  <div class="p dunkel zen" style="width:calc(87*var(--mm));height:calc(175*var(--mm));justify-content:center;gap:calc(5*var(--mm))">
+    <div class="sg" style="width:calc(40*var(--mm))"><svg viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M34 88 L38 40"></path><path d="M14 36 Q40 8 62 30"></path><path d="M38 40 L26 32"></path><path d="M38 40 L50 31"></path><path d="M84 88 L81 32"></path><path d="M58 30 Q82 2 106 26"></path><path d="M81 32 L68 27"></path><path d="M81 32 L94 25"></path><path d="M50 88 L59 66 L68 88"></path><path d="M59 66 L59 62"></path><circle cx="59" cy="59.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M6 88 H114"></path></svg></div>
+    <div class="lab" style="letter-spacing:.3em">l'ombra lunga</div>
+    <hr class="hlg" style="width:calc(20*var(--mm))">
+    <div class="num" style="opacity:.7">Villa dei Pini<br>Ceglie Messapica</div>
+  </div>
+
+</div>
+</div>
+
+<!-- ============ Schauseite im Detail ============ -->
+<div class="frame" style="left:2960px;top:820px">
+<div class="cap">Schauseite im Detail <b>500 ml · 1 mm = 8 px</b></div>
+<div class="wrap" style="--mm:8px">
+  <div class="p hell zen" style="width:calc(65*var(--mm));height:calc(175*var(--mm))">
+    <div class="sg"><svg viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M34 88 L38 40"></path><path d="M14 36 Q40 8 62 30"></path><path d="M38 40 L26 32"></path><path d="M38 40 L50 31"></path><path d="M84 88 L81 32"></path><path d="M58 30 Q82 2 106 26"></path><path d="M81 32 L68 27"></path><path d="M81 32 L94 25"></path><path d="M50 88 L59 66 L68 88"></path><path d="M59 66 L59 62"></path><circle cx="59" cy="59.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M6 88 H114"></path></svg></div>
+    <div class="wm" style="margin-top:calc(5*var(--mm))">Villa<br>dei Pini</div>
+    <div class="ort" style="margin-top:calc(2.4*var(--mm))">Ceglie Messapica</div>
+    <div class="mid" style="align-items:center;gap:calc(3*var(--mm))">
+      <hr class="hlg" style="width:calc(26*var(--mm))">
+      <div class="lab">Raccolto</div>
+      <div class="jahr">2026</div>
+      <hr class="hlg" style="width:calc(26*var(--mm))">
+    </div>
+    <div class="kat">Olio extra<br>vergine di oliva</div>
+    <div class="num" style="margin-top:calc(4*var(--mm));color:var(--vdp-stein)">Dose 034 von 180</div>
+    <hr class="hl" style="margin:calc(4*var(--mm)) 0 calc(3.4*var(--mm))">
+    <div class="ml">500 ml</div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 5 l Kanister ============ -->
+<div class="frame" style="left:0;top:2420px">
+<div class="cap">5 l Kanister — Priorität 2 <b>Abwicklung 520 × 350 mm · 1 mm = 3 px</b></div>
+<div class="wrap" style="--mm:3px">
+
+  <div class="p hell zen" style="width:calc(155*var(--mm));height:calc(350*var(--mm))">
+    <div class="sg" style="width:calc(26*var(--mm))"><svg viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M34 88 L38 40"></path><path d="M14 36 Q40 8 62 30"></path><path d="M38 40 L26 32"></path><path d="M38 40 L50 31"></path><path d="M84 88 L81 32"></path><path d="M58 30 Q82 2 106 26"></path><path d="M81 32 L68 27"></path><path d="M81 32 L94 25"></path><path d="M50 88 L59 66 L68 88"></path><path d="M59 66 L59 62"></path><circle cx="59" cy="59.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M6 88 H114"></path></svg></div>
+    <div class="wm" style="margin-top:calc(6*var(--mm))">Villa dei Pini</div>
+    <div class="ort" style="margin-top:calc(3*var(--mm))">Ceglie Messapica</div>
+    <div class="mid" style="align-items:center;gap:calc(5*var(--mm))">
+      <hr class="hlg" style="width:calc(60*var(--mm))">
+      <div class="lab">Raccolto</div>
+      <div class="jahr" style="font-size:calc(52*var(--mm))">2026</div>
+      <hr class="hlg" style="width:calc(60*var(--mm))">
+      <div class="kat" style="font-size:calc(4.4*var(--mm))">Olio extra vergine di oliva</div>
+    </div>
+    <div class="num" style="margin-top:calc(5*var(--mm));color:var(--vdp-stein);font-size:calc(3*var(--mm))">Kanister 07 von 20</div>
+    <hr class="hl" style="margin:calc(5*var(--mm)) 0 calc(4*var(--mm))">
+    <div class="ml" style="font-size:calc(5.4*var(--mm))">5 Liter</div>
+  </div>
+
+  <div class="p hell" style="width:calc(105*var(--mm));height:calc(350*var(--mm))">
+    <hr class="hlg" style="width:calc(20*var(--mm))">
+    <div class="lab" style="margin-top:calc(4*var(--mm));font-size:calc(2.6*var(--mm))">Ein Jahrgang</div>
+    <div class="mid">
+      <div class="reihe" style="font-size:calc(5.6*var(--mm))">100 Bäume.<br>2 Pinien.<br>1 Haus.<br>Max. 6 Gäste.<br><span>Ein Jahrgang,<br>handnummeriert.</span></div>
+    </div>
+    <div class="fliess" style="color:var(--vdp-stein);font-style:italic;font-size:calc(3.4*var(--mm))">Von Hand gelesen im Oktober. Noch am selben Tag gepresst, im Frantoio der Umgebung.</div>
+  </div>
+
+  <div class="p hell" style="width:calc(155*var(--mm));height:calc(350*var(--mm))">
+    <div class="fliess" style="font-size:calc(4*var(--mm))">Hundert Bäume geben, was ein Jahr erlaubt. Manche Jahre sind großzügig, manche karg, manche still. Wir füllen ab, was da ist — und zählen jede Dose.</div>
+    <hr class="hl" style="margin:calc(5*var(--mm)) 0">
+    <div class="pflicht" style="font-size:calc(3*var(--mm))">
+      <b>Natives Olivenöl extra</b><br>
+      Erste Güteklasse — direkt aus Oliven ausschließlich mit mechanischen Verfahren gewonnen.
+    </div>
+    <div class="pflicht" style="margin-top:calc(4*var(--mm));font-size:calc(3*var(--mm))">
+      Ursprung: Italien · Apulien<br>
+      Kühl und dunkel lagern, vor Licht und Wärme schützen.
+    </div>
+    <table class="nw" style="margin-top:calc(4*var(--mm));font-size:calc(2.8*var(--mm))">
+      <tr><td colspan="2" style="letter-spacing:.16em;text-transform:uppercase;color:var(--vdp-stein)">Pro 100 ml</td></tr>
+      <tr><td>Energie</td><td>3404 kJ / 828 kcal</td></tr>
+      <tr><td>Fett</td><td>92 g</td></tr>
+      <tr><td>&nbsp;&nbsp;davon gesättigt</td><td>13 g</td></tr>
+      <tr><td>Kohlenhydrate</td><td>0 g</td></tr>
+      <tr><td>Eiweiß</td><td>0 g</td></tr>
+      <tr><td>Salz</td><td>0 g</td></tr>
+    </table>
+    <div class="mid"></div>
+    <div class="pflicht" style="color:var(--vdp-stein);font-size:calc(2.8*var(--mm))">
+      Abgefüllt von Villa dei Pini,<br>C.da — , 72013 Ceglie Messapica (BR), Italia<br>
+      Los L 2026-01 · Mindestens haltbar bis 03/2028<br>
+      5 l ℮
+    </div>
+  </div>
+
+  <div class="p hell zen" style="width:calc(105*var(--mm));height:calc(350*var(--mm));justify-content:center;gap:calc(7*var(--mm))">
+    <div class="sg" style="width:calc(52*var(--mm))"><svg viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M34 88 L38 40"></path><path d="M14 36 Q40 8 62 30"></path><path d="M38 40 L26 32"></path><path d="M38 40 L50 31"></path><path d="M84 88 L81 32"></path><path d="M58 30 Q82 2 106 26"></path><path d="M81 32 L68 27"></path><path d="M81 32 L94 25"></path><path d="M50 88 L59 66 L68 88"></path><path d="M59 66 L59 62"></path><circle cx="59" cy="59.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M6 88 H114"></path></svg></div>
+    <div class="lab" style="letter-spacing:.3em;font-size:calc(2.8*var(--mm))">l'ombra lunga</div>
+    <hr class="hlg" style="width:calc(30*var(--mm))">
+    <div class="num" style="color:var(--vdp-stein);font-size:calc(3*var(--mm))">Villa dei Pini<br>Ceglie Messapica</div>
+  </div>
+
+</div>
+</div>
+
+<!-- ============ Zwei Zustände der Schauseite ============ -->
+<div class="frame" style="left:2960px;top:2420px">
+<div class="cap">Schauseite — zwei Zustände <b>500 ml · 1 mm = 4 px</b></div>
+<div style="display:flex;gap:60px">
+  <div>
+    <div class="wrap" style="--mm:4px">  <div class="p hell zen" style="width:calc(65*var(--mm));height:calc(175*var(--mm))">
+    <div class="sg"><svg viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M34 88 L38 40"></path><path d="M14 36 Q40 8 62 30"></path><path d="M38 40 L26 32"></path><path d="M38 40 L50 31"></path><path d="M84 88 L81 32"></path><path d="M58 30 Q82 2 106 26"></path><path d="M81 32 L68 27"></path><path d="M81 32 L94 25"></path><path d="M50 88 L59 66 L68 88"></path><path d="M59 66 L59 62"></path><circle cx="59" cy="59.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M6 88 H114"></path></svg></div>
+    <div class="wm" style="margin-top:calc(5*var(--mm))">Villa<br>dei Pini</div>
+    <div class="ort" style="margin-top:calc(2.4*var(--mm))">Ceglie Messapica</div>
+    <div class="mid" style="align-items:center;gap:calc(3*var(--mm))">
+      <hr class="hlg" style="width:calc(26*var(--mm))">
+      <div class="lab">Raccolto</div>
+      <div class="jahr">2026</div>
+      <hr class="hlg" style="width:calc(26*var(--mm))">
+    </div>
+    <div class="kat">Olio extra<br>vergine di oliva</div>
+    <div class="num" style="margin-top:calc(4*var(--mm));color:var(--vdp-stein)">Dose 034 von 180</div>
+    <hr class="hl" style="margin:calc(4*var(--mm)) 0 calc(3.4*var(--mm))">
+    <div class="ml">500 ml</div>
+  </div></div>
+    <div class="untertitel">Standard</div>
+  </div>
+  <div>
+    <div class="wrap" style="--mm:4px">  <div class="p hell zen" style="width:calc(65*var(--mm));height:calc(175*var(--mm))">
+    <div class="sg"><svg viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M34 88 L38 40"></path><path d="M14 36 Q40 8 62 30"></path><path d="M38 40 L26 32"></path><path d="M38 40 L50 31"></path><path d="M84 88 L81 32"></path><path d="M58 30 Q82 2 106 26"></path><path d="M81 32 L68 27"></path><path d="M81 32 L94 25"></path><path d="M50 88 L59 66 L68 88"></path><path d="M59 66 L59 62"></path><circle cx="59" cy="59.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M6 88 H114"></path></svg></div>
+    <div class="wm" style="margin-top:calc(5*var(--mm))">Villa<br>dei Pini</div>
+    <div class="ort" style="margin-top:calc(2.4*var(--mm))">Ceglie Messapica</div>
+    <div class="mid" style="align-items:center;gap:calc(3*var(--mm))">
+      <hr class="hlg" style="width:calc(26*var(--mm))">
+      <div class="lab">Raccolto</div>
+      <div class="jahr">2026</div>
+      <hr class="hlg" style="width:calc(26*var(--mm))">
+    </div>
+    <div class="kat">Olio extra<br>vergine di oliva</div>
+    <div class="rac" style="margin-top:calc(3.4*var(--mm))">raccolto con noi</div>
+    <div class="num" style="margin-top:calc(2.2*var(--mm));color:var(--vdp-stein)">Dose 034 von 180</div>
+    <hr class="hl" style="margin:calc(4*var(--mm)) 0 calc(3.4*var(--mm))">
+    <div class="ml">500 ml</div>
+  </div></div>
+    <div class="untertitel">Für Gäste, die mitgeerntet haben</div>
+  </div>
+</div>
+</div>
+
+<!-- ============ Bezug zur Website ============ -->
+<div class="frame" style="left:1480px;top:0;width:520px">
+<div class="note stack">
+<div>
+<span class="lab">Bezug</span>
+<h2 style="margin-top:12px">Abgeglichen mit „Villa dei Pini v2“</h2>
+<p style="margin-top:10px">Die Dose erzählt keine eigene Geschichte — sie ist das physische Ende der Website. Alles Übernommene steht dort wörtlich:</p>
+<dl style="margin-top:14px">
+<dt>Jahrgang</dt><dd>2026 — wie im Kapitel „Das Öl“.</dd>
+<dt>Ernte</dt><dd>„Ein Tag im Oktober“, noch am selben Tag im Frantoio der Umgebung gepresst.</dd>
+<dt>Rückseite</dt><dd>Das Zitat der Website, auf die Dose umgeschrieben: „…und zählen jede Dose.“</dd>
+<dt>Nummer</dt><dd>Schreibweise wie dort: „Dose 034 von 180“.</dd>
+<dt>Vermerk</dt><dd><span class="rac" style="font-size:14px">raccolto con noi</span> — die zweite Schauseite, für Gäste, die in den Netzen standen.</dd>
+</dl>
+</div>
+<hr style="margin:0">
+<div>
+<p style="color:var(--vdp-stein);font-size:14px">Der Kernsatz der Marke steht bewusst <b>nicht</b> auf der Dose. Wer sie in der Hand hält, kennt uns bereits — das ist der Beweis, nicht die Behauptung.</p>
+</div>
+</div>
+</div>
+
+</body></html>

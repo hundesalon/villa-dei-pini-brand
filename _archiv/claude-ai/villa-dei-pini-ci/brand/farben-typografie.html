@@ -1,0 +1,158 @@
+<!-- @dsCard group="Brand" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Villa dei Pini — Farben & Typografie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #F6F1E7;
+    color: #26332B;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 44px 40px 52px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .eyebrow {
+    font-family: 'Marcellus', Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #6C7A4D;
+  }
+  h1 {
+    font-family: 'Marcellus', Georgia, serif;
+    font-weight: 400;
+    font-size: 34px;
+    letter-spacing: 0.02em;
+    margin: 10px 0 4px;
+  }
+  .sub { font-style: italic; color: #3A4A3F; margin-bottom: 36px; }
+
+  h2 {
+    font-family: 'Marcellus', Georgia, serif;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #6C7A4D;
+    border-top: 1px solid #DDE0CE;
+    padding-top: 14px;
+    margin: 38px 0 18px;
+  }
+
+  .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .sw { border-radius: 2px; overflow: hidden; }
+  .chip { height: 76px; border: 1px solid rgba(38,51,43,0.10); border-radius: 2px; }
+  .sw b {
+    display: block;
+    font-family: 'Marcellus', Georgia, serif;
+    font-weight: 400;
+    font-size: 15px;
+    margin-top: 9px;
+  }
+  .sw code {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: #3A4A3F;
+    letter-spacing: 0.02em;
+  }
+  .sw span { display: block; font-size: 13px; color: #3A4A3F; margin-top: 2px; }
+
+  .tints { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 4px; }
+  .tints .chip { height: 46px; }
+
+  .ratio { display: flex; height: 30px; border-radius: 2px; overflow: hidden; margin-top: 8px; border: 1px solid rgba(38,51,43,0.10); }
+  .ratio i { display: block; }
+  .ratio-note { font-size: 13px; color: #3A4A3F; margin-top: 8px; }
+
+  .type-row { border-top: 1px solid #DDE0CE; padding: 20px 0; display: grid; grid-template-columns: 128px 1fr; gap: 22px; align-items: baseline; }
+  .type-row:first-of-type { border-top: 0; }
+  .type-label { font-size: 12px; color: #6C7A4D; font-family: 'Marcellus', Georgia, serif; letter-spacing: 0.14em; text-transform: uppercase; }
+  .spec { font-size: 12px; color: #3A4A3F; margin-top: 6px; }
+
+  .display-xl { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 42px; line-height: 1.1; letter-spacing: 0.02em; }
+  .display-num { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: 0.01em; }
+  .body-it { font-style: italic; font-size: 20px; color: #3A4A3F; }
+  .body-tx { font-size: 15px; max-width: 46ch; }
+  .label-tx { font-family: 'Marcellus', Georgia, serif; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6C7A4D; }
+
+  .rule { background: #26332B; color: #FDFBF5; border-radius: 2px; padding: 18px 20px; margin-top: 30px; font-size: 14px; }
+  .rule b { font-family: 'Marcellus', Georgia, serif; font-weight: 400; letter-spacing: 0.04em; }
+  .foot { margin-top: 30px; font-size: 12px; color: #8E9788; }
+</style>
+</head>
+<body>
+
+  <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#26332B"/><g transform="translate(30 26)"><rect x="0" y="0" width="40" height="48" rx="3" fill="#F6F1E7"/><rect x="8" y="9" width="24" height="9" fill="#6C7A4D"/><rect x="8" y="22" width="24" height="9" fill="#BE6A3F"/><rect x="8" y="35" width="24" height="5" fill="#D2798B"/></g></svg></template>
+
+  <p class="eyebrow">Ceglie Messapica · Puglia</p>
+  <h1>Villa dei Pini</h1>
+  <p class="sub">Dove il tempo cambia passo.</p>
+
+  <h2>Kernpalette</h2>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#F6F1E7"></div><b>Calce</b><code>#F6F1E7</code><span>Kalkweiß — Grundfläche</span></div>
+    <div class="sw"><div class="chip" style="background:#FDFBF5"></div><b>Pietra</b><code>#FDFBF5</code><span>heller Stein</span></div>
+    <div class="sw"><div class="chip" style="background:#26332B"></div><b>Pino</b><code>#26332B</code><span>Schrift, dunkle Flächen</span></div>
+    <div class="sw"><div class="chip" style="background:#6C7A4D"></div><b>Oliva</b><code>#6C7A4D</code><span>Primärakzent</span></div>
+    <div class="sw"><div class="chip" style="background:#BE6A3F"></div><b>Terracotta</b><code>#BE6A3F</code><span>Warmakzent</span></div>
+    <div class="sw"><div class="chip" style="background:#D2798B"></div><b>Fico</b><code>#D2798B</code><span>sehr sparsam</span></div>
+  </div>
+
+  <h2>Abstufungen</h2>
+  <div class="tints">
+    <div class="sw"><div class="chip" style="background:#DDE0CE"></div><b>Oliva pale</b><code>#DDE0CE</code></div>
+    <div class="sw"><div class="chip" style="background:#3A4A3F"></div><b>Pino soft</b><code>#3A4A3F</code></div>
+    <div class="sw"><div class="chip" style="background:#EBD8C8"></div><b>Terracotta pale</b><code>#EBD8C8</code></div>
+  </div>
+
+  <h2>Mengenverhältnis</h2>
+  <div class="ratio">
+    <i style="background:#F6F1E7;width:70%"></i>
+    <i style="background:#26332B;width:20%"></i>
+    <i style="background:#6C7A4D;width:6%"></i>
+    <i style="background:#BE6A3F;width:4%"></i>
+  </div>
+  <p class="ratio-note">Kalkweiß dominiert. Terracotta ist ein Tupfer, nie eine Fläche.</p>
+
+  <h2>Typografie</h2>
+
+  <div class="type-row">
+    <div><span class="type-label">Name</span><div class="spec">Marcellus 400</div></div>
+    <div class="display-xl">Villa dei Pini</div>
+  </div>
+
+  <div class="type-row">
+    <div><span class="type-label">Jahrgang</span><div class="spec">Marcellus 400, größtes Element</div></div>
+    <div class="display-num">2026</div>
+  </div>
+
+  <div class="type-row">
+    <div><span class="type-label">Dachzeile</span><div class="spec">Marcellus, Versal, 0.18em</div></div>
+    <div class="label-tx">Late October, Early November</div>
+  </div>
+
+  <div class="type-row">
+    <div><span class="type-label">Zitat</span><div class="spec">Newsreader Kursiv 400</div></div>
+    <div class="body-it">Dove il tempo cambia passo.</div>
+  </div>
+
+  <div class="type-row">
+    <div><span class="type-label">Fließtext</span><div class="spec">Newsreader 400</div></div>
+    <div class="body-tx">Hundert Bäume geben, was ein Jahr erlaubt. Manche Jahre sind großzügig, manche karg, manche still. Wir füllen ab, was da ist — und zählen jede Flasche.</div>
+  </div>
+
+  <div class="rule">
+    <b>Harte Regel:</b> Serifenlose Schrift ist ausschließlich Funktionstext: Pflichtangaben, Formulare. Nie Markenstimme.
+  </div>
+
+  <p class="foot">Werte ausgelesen aus villadeipini.de, Stand 2026-08-09. Keine CMYK-Angaben: siehe brand-guide.md, Abschnitt Druck.</p>
+
+</body>
+</html>

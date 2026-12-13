@@ -1,0 +1,74 @@
+/* ============================================================
+   Villa dei Pini — Design-Tokens
+   ============================================================
+   QUELLE: ausgelesen aus der Live-Website https://www.villadeipini.de/
+   Stand 2026-08-09. Alle Hex-Werte sind FAKT, nicht abgeleitet —
+   sie stammen unverändert aus dem ausgelieferten Stylesheet.
+
+   Was hier NICHT steht: CMYK- oder Pantone-Werte. Die hängen vom
+   Druckverfahren und vom Papier ab und lassen sich nicht seriös
+   aus Hex errechnen. Siehe brand-guide.md, Abschnitt "Druck".
+   ============================================================ */
+
+@font-face {
+  font-family: 'Marcellus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/Marcellus-normal-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/Newsreader-italic-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/Newsreader-normal-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/Newsreader-normal-600.woff2') format('woff2');
+}
+
+:root {
+  /* --- Kernpalette (sechs Rollen, alle im Einsatz) --- */
+  --vp-calce: #F6F1E7;      /* Kalkweiß — Grundfläche, dominiert alles       */
+  --vp-pietra: #FDFBF5;     /* heller Stein — aufgehellte Flächen, Schrift auf Dunkel */
+  --vp-pino: #26332B;       /* Pinien-Dunkelgrün — Schrift, dunkle Flächen   */
+  --vp-oliva: #6C7A4D;      /* Olivenblatt — Primärakzent, Dachzeilen        */
+  --vp-terracotta: #BE6A3F; /* Terracotta — Warmakzent, Links, Ziffern       */
+  --vp-fico: #D2798B;       /* Kaktusblüte — seltener Höhepunkt, sparsam!    */
+
+  /* --- Abstufungen (aus der Kernpalette entwickelt) --- */
+  --vp-oliva-pale: #DDE0CE;      /* Fülltöne, Trennlinien — meistgenutzter Ton */
+  --vp-pino-soft: #3A4A3F;       /* Fließtext-Grau-Grün, weicher als --vp-pino */
+  --vp-terracotta-pale: #EBD8C8; /* definiert, auf der Website UNGENUTZT       */
+
+  /* --- Hilfstöne für Schrift auf dunklem Grund --- */
+  --vp-on-dark-strong: #EDEBDF;  /* Untertitel auf Pinien-Grün        */
+  --vp-on-dark: #D8D9CC;         /* Fließtext auf Pinien-Grün         */
+  --vp-on-dark-quiet: #C9CBBD;   /* Zitat-Nebentext                   */
+  --vp-on-dark-muted: #8E9788;   /* Fußzeile, Rechtslinks             */
+  --vp-on-dark-label: #C6CDB8;   /* Ortsangabe im Hero                */
+  --vp-hover-warm: #F0C89A;      /* Navigations-Hover über dem Film   */
+
+  /* --- Typografie --- */
+  --vp-font-display: 'Marcellus', Georgia, 'Times New Roman', serif;
+  --vp-font-body: 'Newsreader', Georgia, serif;
+
+  --vp-track-label: 0.18em;  /* Sperrung für Versal-Dachzeilen */
+
+  /* --- Rhythmus --- */
+  --vp-radius: 2px;          /* fast eckig; die Marke ist nicht rund */
+  --vp-measure: 62ch;        /* Standard-Zeilenbreite               */
+  --vp-measure-wide: 75ch;   /* frei stehende Absätze               */
+}

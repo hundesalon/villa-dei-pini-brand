@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villa dei Pini — Ceglie Messapica</title>
+<link rel="icon" type="image/svg+xml" href="brand/logo.svg">
+<link rel="stylesheet" href="brand/tokens.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--vdp-kalk);
+    color: var(--vdp-pinie);
+    font-family: var(--vdp-font-text);
+    font-size: 1.1875rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: var(--vdp-pinie); text-decoration: underline; text-decoration-color: var(--vdp-gold); text-underline-offset: 3px; }
+  a:hover { color: var(--vdp-gold); }
+
+  h1, h2, h3 { font-family: var(--vdp-font-antiqua); font-weight: 400; line-height: 1.15; text-wrap: balance; }
+
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+  .measure { max-width: var(--vdp-measure); }
+
+  /* Funktionstext */
+  .fn { font-family: var(--vdp-font-sans); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--vdp-stein); }
+
+  /* Bild-Slots — Interimsflächen, echte Fotos folgen mechanisch */
+  .photo-slot {
+    background: var(--vdp-schatten);
+    position: relative;
+    width: 100%;
+  }
+  .photo-slot::after {
+    content: attr(data-slot);
+    position: absolute; left: 0.9rem; bottom: 0.7rem;
+    font-family: var(--vdp-font-sans);
+    font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--vdp-stein);
+  }
+  .photo-slot.on-dark { background: #3A4F41; }
+  .photo-slot.on-dark::after { color: var(--vdp-schatten); }
+
+  /* Kopf */
+  header.top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 1.6rem;
+  }
+  .marke { display: flex; align-items: center; gap: 0.9rem; }
+  .marke img { width: 52px; height: 52px; display: block; }
+  .wortmarke { font-family: var(--vdp-font-antiqua); letter-spacing: 0.12em; text-transform: uppercase; font-size: 1rem; line-height: 1.3; }
+  .wortmarke small { display: block; font-size: 0.6875rem; letter-spacing: 0.22em; color: var(--vdp-stein); }
+  header.top nav { display: flex; gap: 1.6rem; font-family: var(--vdp-font-sans); font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  header.top nav a { text-decoration: none; }
+
+  /* Hero */
+  .hero { padding: clamp(4rem, 10vh, 7.5rem) 0 0; text-align: center; }
+  .hero h1 { font-size: clamp(2rem, 5.2vw, 3.6rem); max-width: 24ch; margin: 0 auto; }
+  .hero .subline { font-size: clamp(1.125rem, 2vw, 1.375rem); font-style: italic; margin: 1.4rem auto 0; max-width: 44ch; }
+  .zahlenreihe {
+    font-family: var(--vdp-font-antiqua);
+    font-size: clamp(0.9375rem, 1.6vw, 1.125rem);
+    letter-spacing: 0.06em;
+    margin: 2.6rem auto 0;
+    padding-top: 1.4rem;
+    max-width: 34rem;
+    border-top: var(--vdp-gold-rule);
+  }
+  .hero .photo-slot { aspect-ratio: 21 / 9; margin-top: clamp(2.5rem, 6vh, 4.5rem); }
+
+  /* Kapitel-Gerüst */
+  section { padding: clamp(4rem, 9vh, 6.5rem) 0; }
+  .kapitel-kopf { margin-bottom: 2.4rem; }
+  .kapitel-kopf .fn { display: block; margin-bottom: 0.9rem; }
+  .kapitel-kopf h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+  .hairline-top { border-top: var(--vdp-hairline); }
+
+  p + p { margin-top: 1.1em; }
+
+  /* Wir vier */
+  .wir-grid { display: grid; grid-template-columns: 5fr 4fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .wir-grid .photo-slot { aspect-ratio: 3 / 2; }
+
+  /* Der Ort */
+  .ort-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+  .ort-fotos { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  .ort-fotos .photo-slot[data-slot="ort-1"] { aspect-ratio: 4 / 5; }
+  .ort-grid > .photo-slot[data-slot="ort-2"] { aspect-ratio: 4 / 5; }
+  .ort-breit { aspect-ratio: 21 / 8; margin-top: clamp(1.5rem, 4vw, 3.5rem); }
+
+  /* Zwei Dinge — das Scharnier */
+  .zwei { border-top: var(--vdp-hairline); border-bottom: var(--vdp-hairline); }
+  .zwei .lead { text-align: center; font-family: var(--vdp-font-antiqua); font-size: clamp(1.4rem, 2.8vw, 2rem); }
+  .zwei-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); margin-top: clamp(2.2rem, 5vh, 3.5rem); }
+  .ding { text-align: center; }
+  .ding .numeral { font-family: var(--vdp-font-antiqua); font-size: clamp(3.4rem, 8vw, 5.5rem); line-height: 1; display: block; }
+  .ding .numeral::after { content: ""; display: block; width: 3.2rem; border-bottom: var(--vdp-gold-rule); margin: 1.1rem auto 0; }
+  .ding h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); margin-top: 1.1rem; }
+  .ding p { margin: 0.8rem auto 0; max-width: 30ch; font-size: 1.0625rem; }
+  .ding a.pfad {
+    display: inline-block; margin-top: 1.4rem;
+    font-family: var(--vdp-font-sans); font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; border-bottom: 1px solid var(--vdp-gold); padding-bottom: 0.3rem;
+  }
+  @media (max-width: 760px) {
+    .zwei-grid { grid-template-columns: 1fr; gap: 3rem; }
+  }
+
+  /* Wohnen */
+  .faktenliste { list-style: none; }
+  .faktenliste li { padding: 0.75rem 0; border-bottom: var(--vdp-hairline); }
+  .faktenliste li:first-child { border-top: var(--vdp-hairline); }
+  .wohnen-grid { display: grid; grid-template-columns: 5fr 4fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+  .wohnen-fotos { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  .wohnen-fotos .photo-slot[data-slot="ort-3"] { aspect-ratio: 3 / 2; }
+  .wohnen-fotos .photo-slot[data-slot="aufenthalt"] { aspect-ratio: 3 / 2; }
+  .preise { width: 100%; border-collapse: collapse; font-family: var(--vdp-font-sans); font-size: 0.9375rem; margin-top: 2rem; }
+  .preise th { text-align: left; font-weight: 500; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--vdp-stein); padding: 0 0 0.7rem; }
+  .preise td { padding: 0.85rem 1rem 0.85rem 0; border-top: var(--vdp-hairline); }
+  .preise tr td:last-child { text-align: right; padding-right: 0; font-family: var(--vdp-font-antiqua); font-size: 1.0625rem; }
+  .preise tfoot td { font-size: 0.8125rem; color: var(--vdp-stein); border-top: var(--vdp-hairline); }
+  .direkt { margin-top: 1.8rem; padding: 1.2rem 0 0; border-top: var(--vdp-gold-rule); font-style: italic; }
+
+  /* Die Ernte — ein Tag */
+  .ernte { background: var(--vdp-pinie); color: var(--vdp-kalk); }
+  .ernte .fn { color: var(--vdp-schatten); }
+  .ernte .tag { list-style: none; max-width: var(--vdp-measure); }
+  .ernte .tag li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.4rem; padding: 1.1rem 0; border-bottom: 1px solid rgba(244, 241, 234, 0.18); }
+  .ernte .tag li:first-child { border-top: 1px solid rgba(244, 241, 234, 0.18); }
+  .ernte .tag .zeit { font-family: var(--vdp-font-antiqua); letter-spacing: 0.08em; color: var(--vdp-gold); }
+  .ernte-fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.6rem; }
+  .ernte-fotos .photo-slot { aspect-ratio: 4 / 5; }
+  .ernte .modul { margin-top: 2.6rem; padding-top: 1.6rem; border-top: var(--vdp-gold-rule); }
+  .raccolto { font-family: var(--vdp-font-antiqua); letter-spacing: 0.1em; color: var(--vdp-gold); white-space: nowrap; }
+
+  /* Das Öl */
+  .jahrgang { font-family: var(--vdp-font-antiqua); font-size: clamp(3.2rem, 9vw, 6.5rem); line-height: 1; letter-spacing: 0.04em; }
+  .jahrgang .flaschen { display: block; font-size: clamp(1rem, 2vw, 1.25rem); letter-spacing: 0.08em; margin-top: 0.9rem; color: var(--vdp-stein); }
+  .oel-grid { display: grid; grid-template-columns: 5fr 4fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; margin-top: 2.4rem; }
+  .oel-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .oel-fotos .photo-slot { aspect-ratio: 4 / 5; }
+  blockquote { font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-style: italic; line-height: 1.5; }
+  .weg { margin-top: 2.4rem; padding-top: 1.4rem; border-top: var(--vdp-gold-rule); font-family: var(--vdp-font-antiqua); font-size: clamp(1.125rem, 2vw, 1.375rem); letter-spacing: 0.03em; }
+
+  /* Anfrage */
+  .anfrage form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem 1.5rem; max-width: 44rem; }
+  .feld { display: flex; flex-direction: column; gap: 0.45rem; }
+  .feld.voll { grid-column: 1 / -1; }
+  .feld label { font-family: var(--vdp-font-sans); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--vdp-stein); }
+  .feld input, .feld textarea {
+    font-family: var(--vdp-font-sans); font-size: 1rem; color: var(--vdp-pinie);
+    background: transparent; border: none; border-bottom: 1px solid var(--vdp-stein);
+    padding: 0.5rem 0; border-radius: 0;
+  }
+  .feld textarea { min-height: 6.5rem; resize: vertical; }
+  .feld input:focus, .feld textarea:focus { outline: none; border-bottom-color: var(--vdp-gold); }
+  .senden {
+    grid-column: 1 / -1; justify-self: start;
+    font-family: var(--vdp-font-antiqua); font-size: 1.0625rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--vdp-kalk); background: var(--vdp-pinie); border: 1px solid var(--vdp-pinie);
+    padding: 0.9rem 2.6rem; cursor: pointer;
+  }
+  .senden:hover { background: var(--vdp-kalk); color: var(--vdp-pinie); }
+  .zusage { margin-top: 1.6rem; font-style: italic; color: var(--vdp-stein); font-size: 1.0625rem; }
+  .belegt { margin-top: 3.5rem; padding-top: 2.2rem; border-top: var(--vdp-hairline); max-width: 44rem; }
+  .belegt .erntebrief-feld { display: flex; gap: 1rem; margin-top: 1.3rem; max-width: 30rem; }
+  .belegt .erntebrief-feld .feld { flex: 1; }
+  .eintragen {
+    font-family: var(--vdp-font-sans); font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase;
+    background: transparent; color: var(--vdp-pinie); border: 1px solid var(--vdp-pinie);
+    padding: 0.5rem 1.4rem; cursor: pointer; align-self: flex-end;
+  }
+  .eintragen:hover { border-color: var(--vdp-gold); color: var(--vdp-gold); }
+  .optin { font-family: var(--vdp-font-sans); font-size: 0.75rem; color: var(--vdp-stein); margin-top: 0.8rem; letter-spacing: 0.02em; text-transform: none; }
+
+  /* Footer */
+  footer { background: var(--vdp-pinie); color: var(--vdp-kalk); padding: 3.5rem 0 2.5rem; }
+  footer .siegel { width: 72px; height: auto; color: var(--vdp-kalk); }
+  footer .zahlenreihe { border-top-color: var(--vdp-gold); color: var(--vdp-kalk); margin: 1.8rem auto 0; }
+  footer .unten { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: baseline; margin-top: 2.8rem; padding-top: 1.4rem; border-top: 1px solid rgba(244, 241, 234, 0.18); font-family: var(--vdp-font-sans); font-size: 0.8125rem; color: var(--vdp-schatten); }
+  footer .unten a { color: var(--vdp-schatten); text-decoration: none; }
+  footer .unten a:hover { color: var(--vdp-gold); }
+  footer .unten nav { display: flex; gap: 1.5rem; }
+  .disclaimer { text-align: center; font-family: var(--vdp-font-sans); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--vdp-schatten); margin-top: 2.2rem; }
+
+  @media (max-width: 760px) {
+    .ort-grid, .wir-grid, .oel-grid, .wohnen-grid { grid-template-columns: 1fr; }
+    .anfrage form { grid-template-columns: 1fr; }
+    .ernte-fotos { grid-template-columns: 1fr; }
+    .ernte-fotos .photo-slot { aspect-ratio: 3 / 2; }
+    .ernte .tag li { grid-template-columns: 1fr; gap: 0.2rem; }
+    .hero .photo-slot { aspect-ratio: 4 / 3; }
+    .ort-breit { aspect-ratio: 3 / 2; }
+    .belegt .erntebrief-feld { flex-direction: column; }
+    .eintragen { align-self: flex-start; }
+    header.top nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#26332B"/><g fill="none" stroke="#F6F1E7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(30 34) scale(.5)"><path d="M34 88 L38 40"/><path d="M14 36 Q40 8 62 30"/><path d="M38 40 L26 32"/><path d="M38 40 L50 31"/><path d="M84 88 L81 32"/><path d="M58 30 Q82 2 106 26"/><path d="M81 32 L68 27"/><path d="M81 32 L94 25"/><path d="M50 88 L59 66 L68 88"/><path d="M59 66 L59 62"/><circle cx="59" cy="59.5" r="2.4" fill="#F6F1E7" stroke="none"/><path d="M6 88 H114"/></g></svg></template>
+
+<div class="wrap">
+  <header class="top">
+    <div class="marke">
+      <img src="brand/logo.svg" alt="Gutssiegel: zwei verschränkte Pinienkronen über einer Schattenlinie">
+      <div class="wortmarke">Villa dei Pini<small>Ceglie Messapica</small></div>
+    </div>
+    <nav>
+      <a href="#wohnen">Wohnen</a>
+      <a href="#ernte">Das Öl</a>
+      <a href="#anfrage">Anfrage</a>
+    </nav>
+  </header>
+</div>
+
+<!-- Kapitel 1 — Hero: das Rätsel -->
+<section class="hero" data-screen-label="Hero" id="hero">
+  <div class="wrap">
+    <h1>„Die einfachste Art, an unser Öl zu kommen? Uns kennen.“</h1>
+    <p class="subline">Oder jemanden kennen, der uns kennt. Oder einfach eine Nacht unter zwei Pinien in Ceglie Messapica bleiben.</p>
+    <p class="zahlenreihe">100 Bäume. 2 Pinien. 1 Haus. Max. 6 Gäste. Ein Jahrgang, handnummeriert.</p>
+    <div class="photo-slot" data-slot="hero"></div>
+  </div>
+</section>
+
+<!-- Kapitel 2 — Wir vier: wer „uns" ist -->
+<section data-screen-label="Wir vier" id="wir-vier">
+  <div class="wrap">
+    <div class="kapitel-kopf hairline-top">
+      <span class="fn" style="margin-top: 1.2rem;">Wir vier</span>
+      <h2>„Uns“ — das sind wir vier</h2>
+    </div>
+    <div class="wir-grid">
+      <div class="measure">
+        <p>Wir sind zwei Paare — Marko &amp; Enza und Giuseppe &amp; Jacky. Vor drei Jahren haben wir uns einen Traum erfüllt und diese Campagnia gekauft. Drei Jahre Arbeit später ist daraus ein Paradies geworden — Stein für Stein, Baum für Baum.</p>
+        <p>Wir vier managen die Vermietung der Villa und stellen unser eigenes Olivenöl her. Und wer ankommt, spürt: Dieser Ort wird geliebt.</p>
+      </div>
+      <div class="photo-slot" data-slot="wir-vier"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Kapitel 3 — Der Ort: die Bühne -->
+<section data-screen-label="Der Ort" id="ort">
+  <div class="wrap">
+    <div class="kapitel-kopf hairline-top">
+      <span class="fn" style="margin-top: 1.2rem;">Der Ort</span>
+      <h2>Eine Campagnia bei Ceglie Messapica</h2>
+    </div>
+    <div class="ort-grid">
+      <div>
+        <p class="measure">Apulien, zwischen Olivenreihen und Trockenmauern. 100 Olivenbäume, rund 30 Fruchtbäume — und zwei riesige Pinien, die alles überragen und dem Ort den Namen geben.</p>
+        <p class="measure">Mittendrin die Villa: 120 Quadratmeter, ein alter Trullo und eine neuere Lamia.</p>
+        <div class="ort-fotos" style="margin-top: 2rem;">
+          <div class="photo-slot" data-slot="ort-1"></div>
+        </div>
+      </div>
+      <div class="photo-slot" data-slot="ort-2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Das Scharnier — zwei Dinge -->
+<section class="zwei" data-screen-label="Zwei Dinge" id="zwei-dinge">
+  <div class="wrap">
+    <p class="lead">Zwei Dinge gibt es hier.</p>
+    <div class="zwei-grid">
+      <div class="ding">
+        <span class="numeral">I</span>
+        <h3>Das Haus</h3>
+        <p>Die Villa vermieten wir — an höchstens sechs Gäste, auf Anfrage.</p>
+        <a class="pfad" href="#wohnen">Aufenthalt &amp; Preise</a>
+      </div>
+      <div class="ding">
+        <span class="numeral">II</span>
+        <h3>Das Öl</h3>
+        <p>Zu kaufen — aber nicht im Regal. Nur für Freunde, Freundes-Freunde und die, die eine Nacht bei uns bleiben.</p>
+        <a class="pfad" href="#ernte">Der Weg zur Flasche</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- I — Das Haus: Aufenthalt & Preise -->
+<section data-screen-label="Wohnen — Aufenthalt und Preise" id="wohnen">
+  <div class="wrap">
+    <div class="kapitel-kopf">
+      <span class="fn">I · Das Haus</span>
+      <h2>Drei Schlafzimmer, sechs Gäste, ein Garten</h2>
+    </div>
+    <div class="wohnen-grid">
+      <div>
+        <ul class="faktenliste fn" style="text-transform: none; letter-spacing: 0.02em; font-size: 0.9375rem; color: var(--vdp-pinie);">
+          <li>3 Schlafzimmer, 2 Bäder</li>
+          <li>Wohnzimmer, Küche, Outdoorküche</li>
+          <li>Großer Pool im Garten</li>
+          <li>Max. 6 Gäste</li>
+        </ul>
+        <table class="preise">
+          <thead>
+            <tr><th scope="col">Saison</th><th scope="col">Hinweis</th><th scope="col" style="text-align: right;">Nacht</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Nebensaison</td><td>Mindestaufenthalt 4 Nächte</td><td>ab 190&nbsp;€</td></tr>
+            <tr><td>Zwischensaison</td><td>Mindestaufenthalt 4 Nächte</td><td>ab 240&nbsp;€</td></tr>
+            <tr><td>Hochsaison (Juli/August)</td><td>Samstag–Samstag</td><td>bis 290&nbsp;€</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="3">Zahlen sind Platzhalter — Validierung läuft. Keine Buchungsmaschine — Anfrage genügt.</td></tr>
+          </tfoot>
+        </table>
+        <p class="direkt measure">Direktanfrage: beste Konditionen — und Ihre Jahrgangsflasche gehört zum Aufenthalt, wenn das Jahr eine gegeben hat.</p>
+      </div>
+      <div class="wohnen-fotos">
+        <div class="photo-slot" data-slot="ort-3"></div>
+        <div class="photo-slot" data-slot="aufenthalt"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- II — Das Öl: Die Ernte -->
+<section class="ernte" data-screen-label="Die Ernte" id="ernte">
+  <div class="wrap">
+    <div class="kapitel-kopf">
+      <span class="fn">II · Das Öl — Die Ernte</span>
+      <h2>Ein Tag im Oktober</h2>
+    </div>
+    <ul class="tag">
+      <li><span class="zeit">Morgenlicht</span><span>Die Reihen liegen noch im Schatten der Pinien. Handlese, Oktober oder November — je nachdem, was das Jahr erlaubt.</span></li>
+      <li><span class="zeit">Die Netze</span><span>Unter jedem Baum werden Netze ausgelegt, Baum für Baum, wie jedes Jahr.</span></li>
+      <li><span class="zeit">Die Hände</span><span>Gelesen wird von Hand. Leitern, Rechen, Geduld.</span></li>
+      <li><span class="zeit">Die erste Olive</span><span>Noch am selben Tag geht die Ernte zum Frantoio in der Umgebung und wird gepresst.</span></li>
+      <li><span class="zeit">Abendschatten</span><span>Die Netze sind eingerollt. Der Schatten der zwei Pinien liegt lang über den Reihen.</span></li>
+    </ul>
+    <div class="ernte-fotos">
+      <div class="photo-slot on-dark" data-slot="ernte-1"></div>
+      <div class="photo-slot on-dark" data-slot="ernte-2"></div>
+      <div class="photo-slot on-dark" data-slot="ernte-3"></div>
+    </div>
+    <div class="modul measure">
+      <p>Zur Ernte nehmen wir zwei bis drei Gäste mit — geplant wird das Monate im Voraus, die Plätze sind schnell vergeben. Nur der genaue Termin kommt zuletzt: wenn der Frantoio ihn gibt.</p>
+      <p>Wer miterntet, dessen Flasche trägt den Vermerk <span class="raccolto">raccolto con noi</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- II — Das Öl: Der Jahrgang -->
+<section data-screen-label="Das Öl" id="oel">
+  <div class="wrap">
+    <div class="kapitel-kopf">
+      <span class="fn">II · Das Öl — Der Jahrgang</span>
+      <p class="jahrgang">Jahrgang 2026<span class="flaschen">… Flaschen.</span></p>
+    </div>
+    <div class="oel-grid">
+      <div class="measure">
+        <blockquote>„Hundert Bäume geben, was ein Jahr erlaubt. Manche Jahre sind großzügig, manche karg, manche still. Wir füllen ab, was da ist — und zählen jede Flasche.“</blockquote>
+        <p style="margin-top: 1.6rem;">Jede Flasche ist handnummeriert — „Flasche 34 von 180“ — und trägt die Jahreszahl der Ernte.</p>
+        <p><strong style="font-weight: 500;">Der Erntebrief.</strong> Wer einmal Gast war oder zum Kreis gehört, bekommt einmal im Jahr — nach der Ernte — einen Brief: „Niemand fragt an, alle werden gefragt.“ 14 Tage Antwortfenster. Der Brief kommt auch in einem stillen Jahr, wenn die Bäume geruht haben.</p>
+        <p class="weg">Der Weg zur Flasche: hier wohnen oder mit ernten.</p>
+      </div>
+      <div class="oel-fotos">
+        <div class="photo-slot" data-slot="oel-1"></div>
+        <div class="photo-slot" data-slot="oel-2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Anfrage -->
+<section class="anfrage" data-screen-label="Anfrage" id="anfrage">
+  <div class="wrap">
+    <div class="kapitel-kopf hairline-top">
+      <span class="fn" style="margin-top: 1.2rem;">Anfrage</span>
+      <h2>Schreiben Sie uns</h2>
+    </div>
+    <form onsubmit="event.preventDefault();">
+      <div class="feld"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name"></div>
+      <div class="feld"><label for="f-email">E-Mail</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+      <div class="feld"><label for="f-zeitraum">Wunschzeitraum</label><input id="f-zeitraum" name="zeitraum" type="text" placeholder="z. B. 12.–19. September"></div>
+      <div class="feld"><label for="f-alternative">Alternativzeitraum (Pflichtfeld)</label><input id="f-alternative" name="alternative" type="text" required></div>
+      <div class="feld voll"><label for="f-nachricht">Nachricht</label><textarea id="f-nachricht" name="nachricht"></textarea></div>
+      <button class="senden" type="submit">Anfrage senden</button>
+    </form>
+    <p class="zusage measure">Wir vier antworten selbst — innerhalb eines Tages. Zur Erntezeit: Wir stehen in den Netzen — Antwort binnen 48 Stunden.</p>
+    <div class="belegt">
+      <p class="measure">Diese Wochen sind vergeben — der Erntebrief sagt Ihnen, wenn Termine frei werden.</p>
+      <div class="erntebrief-feld">
+        <div class="feld"><label for="f-erntebrief">E-Mail für den Erntebrief</label><input id="f-erntebrief" name="erntebrief" type="email"></div>
+        <button class="eintragen" type="button">Eintragen</button>
+      </div>
+      <p class="optin">Sie erhalten eine Bestätigungs-E-Mail (Double-Opt-in). Ein Brief pro Jahr, sonst nichts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer data-screen-label="Footer">
+  <div class="wrap" style="text-align: center;">
+    <svg class="siegel" viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: inline-block;">
+      <path d="M34 88 L38 40"></path><path d="M14 36 Q40 8 62 30"></path><path d="M38 40 L26 32"></path><path d="M38 40 L50 31"></path>
+      <path d="M84 88 L81 32"></path><path d="M58 30 Q82 2 106 26"></path><path d="M81 32 L68 27"></path><path d="M81 32 L94 25"></path>
+      <path d="M50 88 L59 66 L68 88"></path><path d="M59 66 L59 62"></path><circle cx="59" cy="59.5" r="2.4" fill="currentColor" stroke="none"></circle>
+      <path d="M6 88 H114"></path>
+    </svg>
+    <p class="zahlenreihe">100 Bäume. 2 Pinien. 1 Haus. Max. 6 Gäste. Ein Jahrgang, handnummeriert.</p>
+    <div class="unten">
+      <span>Villa dei Pini — Ceglie Messapica, Puglia</span>
+      <nav>
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+        <a href="#">Widerruf</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Konzept-Demo — erstellt aus einer Brand-Brainstorming-Session. Keine echte Website.</p>
+  </div>
+</footer>
+
+</body>
+</html>

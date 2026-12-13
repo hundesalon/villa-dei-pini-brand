@@ -1,0 +1,56 @@
+{
+  "manifestVersion": 3,
+  "name": "papatom-villa-dei-pini",
+  "namespace": "PapatomVillaDeiPini_ec3e59",
+  "files": [
+    "Dosendesign.html",
+    "Villa dei Pini v2.html",
+    "Villa dei Pini.html",
+    "assets/notes/MIGRATION-REPORT.md",
+    "brand/brand-guide.md",
+    "brand/card-farben.html",
+    "brand/card-siegel.html",
+    "brand/card-typografie.html",
+    "brand/logo.svg",
+    "brand/tokens.css",
+    "brief/auftrag.md",
+    "brief/brief-card.html",
+    "brief/content.md",
+    "brief/design-brief.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/lib/react-dom.production.min.js",
+    "components/lib/react.production.min.js",
+    "docs/_ds_manifest.json",
+    "site-preview.html",
+    "tokens.css"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18.3.1",
+      "global": "React",
+      "file": "components/lib/react.production.min.js"
+    },
+    {
+      "name": "react-dom",
+      "version": "18.3.1",
+      "global": "ReactDOM",
+      "file": "components/lib/react-dom.production.min.js"
+    }
+  ],
+  "components": [],
+  "lastChange": {
+    "by": "Migration",
+    "via": "standalone export",
+    "at": "2026-09-20T09:41:23.004Z",
+    "note": "migrated from the standalone version",
+    "source": "claude-design",
+    "authoredIn": "spa"
+  },
+  "assetGroups": [
+    {
+      "name": "notes"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<!-- @dsCard group="Marke" viewport="520x360" name="Gutssiegel & Wortmarke" subtitle="Einfarbig via currentColor — Pinie auf Kalk, Kalk auf Pinie; Favicon-tauglich bis 24 px" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .siegel { width: 150px; height: 150px; display: block; }
+  .siegel-klein { width: 24px; height: 24px; display: block; margin: 0 auto; }
+</style>
+</head>
+<body style="margin: 0; display: flex; align-items: center; justify-content: center; gap: 2.6rem; height: 100vh; background: var(--vdp-kalk);">
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 1.1rem;">
+    <img class="siegel" src="logo.svg" alt="Gutssiegel: zwei verschränkte Pinienkronen über einer Schattenlinie">
+    <div style="font-family: var(--vdp-font-antiqua); letter-spacing: 0.12em; text-transform: uppercase; font-size: 1rem; text-align: center; line-height: 1.4;">
+      Villa dei Pini
+      <span style="display: block; font-size: 0.6875rem; letter-spacing: 0.22em; color: var(--vdp-stein);">Ceglie Messapica</span>
+    </div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 1.4rem; align-items: center;">
+    <div style="background: var(--vdp-pinie); padding: 1.1rem; color: var(--vdp-kalk); line-height: 0;">
+    </div>
+    <div>
+      <img class="siegel-klein" src="logo.svg" alt="">
+      <span style="display: block; margin-top: 0.5rem; font-family: var(--vdp-font-sans); font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--vdp-stein);">Favicon 24 px</span>
+    </div>
+  </div>
+</body>
+</html>

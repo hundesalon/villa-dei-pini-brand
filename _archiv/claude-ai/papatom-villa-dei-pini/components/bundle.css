@@ -1,0 +1,56 @@
+/* ── styles.css ── */
+/* Villa dei Pini — globales Stylesheet des Design Systems.
+   Tokens, Fonts und Farbrollen liegen in brand/tokens.css. */
+@import url('brand/tokens.css');
+
+body {
+  background: var(--vdp-kalk);
+  color: var(--vdp-pinie);
+  font-family: var(--vdp-font-text);
+}
+
+h1, h2, h3, h4 { font-family: var(--vdp-font-antiqua); font-weight: 400; line-height: 1.15; }
+
+a { color: var(--vdp-pinie); text-decoration: underline; text-decoration-color: var(--vdp-gold); text-underline-offset: 3px; }
+a:hover { color: var(--vdp-gold); }
+
+/* ── brand/tokens.css ── */
+/* Villa dei Pini — design tokens */
+/* Fonts are self-hosted in brand/fonts/ (downloaded from Google Fonts, OFL). */
+
+@font-face {
+  font-family: 'Marcellus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/Marcellus-normal-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/Newsreader-italic-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/Newsreader-normal-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/Newsreader-normal-600.woff2') format('woff2');
+}
+
+:root {
+
+  /* Type */
+  --vp-font-display: 'Marcellus', Georgia, 'Times New Roman', serif;
+  --vp-font-body: 'Newsreader', Georgia, serif;
+  --vp-measure: 62ch;
+}
